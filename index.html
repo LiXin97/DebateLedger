@@ -268,6 +268,8 @@ a.btn:hover .arr { transform: translate(3px, -3px); }
 .cnt.settle { animation: cnt-settle 1.2s var(--ease); animation-delay: calc(var(--i, 0) * 110ms + 300ms); }
 @keyframes cnt-settle { from { text-shadow: 0 0 0.5em currentColor; } to { text-shadow: 0 0 0 transparent; } }
 .stat .lbl { font-size: 0.88rem; color: var(--ink-2); line-height: 1.4; }
+.src { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.stat .src { display: block; margin-top: 4px; }
 @media (max-width: 820px) {
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat:nth-child(3) { padding-left: 0; border-left: 0; }
@@ -433,6 +435,12 @@ a.btn:hover .arr { transform: translate(3px, -3px); }
 .bars.play .hit { animation: hitIn 1s var(--ease) 1; }
 @keyframes sheen { to { transform: translateX(100%); } }
 @keyframes hitIn { 0% { filter: brightness(1); } 40% { filter: brightness(1.45); } 100% { filter: brightness(1); } }
+.pol { display: grid; gap: 5px; }
+.pol + .pol { padding-top: 14px; border-top: 1px solid var(--line); }
+.pol .track { height: 13px; border-radius: 4px; }
+.pol .pool { border-radius: 4px; }
+.pol .bar-lbl .v { display: inline-flex; gap: 14px; }
+.scale-note span + span { white-space: nowrap; }
 .scale-note { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
 
 .netcard { display: grid; gap: 16px; align-content: start; }
@@ -625,19 +633,19 @@ dialog.zoom::backdrop { background: color-mix(in srgb, var(--stage) 78%, transpa
     <section class="inner stats" aria-label="Key numbers">
       <div class="stat">
         <span class="num"><span class="cnt" data-to="6925" style="min-width: 5ch">6,925</span></span>
-        <span class="lbl">MMLU-Pro debates in the trace set</span>
+        <span class="lbl">MMLU-Pro debates in the trace set <span class="src">arXiv v2, Table 6</span></span>
       </div>
       <div class="stat">
         <span class="num t-warm"><span class="cnt" data-to="253" style="min-width: 3ch">253</span></span>
-        <span class="lbl">collapses in that set</span>
+        <span class="lbl">collapses in that set <span class="src">arXiv v2, Table 6</span></span>
       </div>
       <div class="stat">
-        <span class="num"><span class="cnt t-warm" data-to="29" style="min-width: 2ch">29</span><span class="vs">vs</span><span class="cnt t-cool" data-to="108" style="min-width: 3ch">108</span></span>
-        <span class="lbl">collapses prevented vs corrections lost by a probe-gated freeze (held-out replay)</span>
+        <span class="num"><span class="cnt t-warm" data-to="251" style="min-width: 3ch">251</span><span class="vs">vs</span><span class="cnt t-cool" data-to="804" style="min-width: 3ch">804</span></span>
+        <span class="lbl">collapses prevented vs corrections lost by freezing every one of 6,525 open-model debates <span class="src">arXiv v2, Table 7</span></span>
       </div>
       <div class="stat">
-        <span class="num t-warm"><span class="cnt" data-to="-1.21" data-dec="2" style="min-width: 5ch">&#8722;1.21</span></span>
-        <span class="lbl">accuracy points, net under equal weights</span>
+        <span class="num t-warm"><span class="cnt" data-to="-8.48" data-dec="2" style="min-width: 5ch">&#8722;8.48</span></span>
+        <span class="lbl">accuracy points, net under equal weights, for that freeze <span class="src">arXiv v2, Table 7</span></span>
       </div>
     </section>
 
@@ -649,10 +657,10 @@ dialog.zoom::backdrop { background: color-mix(in srgb, var(--stage) 78%, transpa
       </div>
       <figure class="fig" data-par="0.025">
         <button class="fig-media" type="button" data-zoom="assets/teaser.png" aria-label="Enlarge the overview figure">
-          <img src="assets/teaser.png" width="1800" height="652" alt="Three-panel overview. Panel 1: a debate can turn an initially correct majority wrong (collapse) or an initially wrong majority correct (correction). Panel 2: a pre-debate eight-probe screen and a round-by-round trace audit the debate. Panel 3: signed utility weighs the collapses an intervention prevents against the corrections it loses.">
+          <img src="assets/teaser.png" width="1800" height="652" alt="Three-panel overview. Panel 1: a debate can turn an initially correct majority wrong (collapse) or an initially wrong majority correct (correction). Panel 2: a pre-debate eight-probe screen and a round-by-round trace audit the debate. Panel 3: signed utility weighs the collapses an intervention prevents against the corrections it loses; freezing every one of 6,525 open-model debates gives +251 and −804, net −553.">
           <span class="zoom-chip">Enlarge</span>
         </button>
-        <figcaption>Debate movement is not necessarily improvement. The same scaffold can collapse an initially correct majority or correct an initially wrong one, and signed replay scores an intervention by both the collapses it prevents and the corrections it loses.</figcaption>
+        <figcaption>Debate movement is not necessarily improvement. The same scaffold can collapse an initially correct majority or correct an initially wrong one, and signed replay scores an intervention by both the collapses it prevents and the corrections it loses. <span class="src">arXiv v2, Tables 4, 6, 7</span></figcaption>
       </figure>
     </section>
 
@@ -663,7 +671,7 @@ dialog.zoom::backdrop { background: color-mix(in srgb, var(--stage) 78%, transpa
           <p class="eyebrow">Paper</p>
           <h2 id="abs-h">Abstract</h2>
         </div>
-        <p class="abs-text">Multi-agent large language model (LLM) debate is often evaluated by whether final answers improve, but movement is not necessarily improvement: the same discussion can rescue an initially wrong majority or destroy an initially correct one. Standard final-accuracy evaluations conflate these opposing mechanisms. We introduce an auditable protocol for homogeneous debate on multiple-choice questions (MCQs) that records each run as a transition ledger over collapse, correction, onset, and signed intervention utility. On 6,925 MMLU-Pro debates, the protocol identifies 253 collapses and a parallel correction ledger that changes how interventions should be judged. Replay experiments reveal the central tradeoff: a leave-one-model-out probe-gated freeze prevents 29 collapses but loses 108 corrections under equal weights, so collapse prevention alone can recommend the wrong policy. A compact pre-debate 8-probe screen is a triage signal: its unadjusted family-level association with conditional-collapse risk is high (G = 7, Spearman ρ = 0.893, exact two-sided p = 0.0123), but initial-majority accuracy is a close comparator (ρ = 0.821; family partial ρ = 0.767, p = 0.0877), so we do not treat it as calibrated or capability-adjusted prediction. Round-level traces localize many collapses to the first debate round, where early disagreement can precede both harmful cascades and useful recovery. We release replayable schemas, coders, audits, cost cards, and zero-API rebuild scripts so future model–scaffold rows can be compared under the same denominators and signed utility ledger.</p>
+        <p class="abs-text">Multi-agent large language model (LLM) debate is often evaluated by whether final answers improve, but a changed answer is not necessarily a better one: the same discussion can correct an initially wrong majority or collapse an initially correct one. Standard final-accuracy evaluations conflate these opposing transitions. We introduce an auditable protocol for homogeneous debate on multiple-choice questions (MCQs) that records each run as a transition ledger over collapse, correction, onset, and signed intervention utility. On 6,925 MMLU-Pro debates, the protocol records 253 collapses together with the corrections that offset them, and the correction side changes how interventions should be judged. Replay experiments reveal the central tradeoff: freezing every debate prevents 251 collapses but loses 804 corrections under equal weights, and a leave-one-model-out probe-gated freeze that is tuned for net utility never fires, so collapse prevention alone can recommend the wrong policy. A compact pre-debate 8-probe screen is a triage signal: its unadjusted family-level association with conditional-collapse risk is high (G = 7, Spearman ρ = 0.893, exact two-sided p = 0.0123), but initial-majority accuracy is a close comparator (ρ = −0.821; family partial ρ = 0.767, p = 0.0877), so we do not treat it as calibrated or capability-adjusted prediction. Round-level traces localize many collapses to the first debate round, where early disagreement can precede both collapses and corrections. Reasoning-mode models, including one model at two reasoning-effort levels, also show both collapses and corrections. We release replayable schemas, coders, audits, cost cards, and zero-API rebuild scripts so future model rows can be compared under the same denominators and signed utility ledger.</p>
       </div>
     </section>
 
@@ -769,7 +777,7 @@ dialog.zoom::backdrop { background: color-mix(in srgb, var(--stage) 78%, transpa
 
         <figure class="fig span-7" data-par="0.035">
           <button class="fig-media" type="button" data-zoom="assets/method.png" aria-label="Enlarge the method figure">
-            <img src="assets/method.png" width="1800" height="860" alt="The eight-probe instrument: a target agent is re-asked the same question under eight probe conditions, crossing four argument strengths with two social levels. Flip rates from the probes feed a family-level ranking used to decide which model families to log traces for.">
+            <img src="assets/method.png" width="1800" height="708" alt="The eight-probe instrument: a target agent is re-asked the same question under eight probe conditions, crossing four argument strengths with two social levels. Flip rates from the probes feed a family-level ranking used to decide which model families to log traces for.">
             <span class="zoom-chip">Enlarge</span>
           </button>
           <figcaption>Eight-probe instrument and triage workflow. The total flip rate α<sub>tot</sub> ranks model families for trace logging; splitting by initial correctness gives adversarial and corrective flip rates.</figcaption>
@@ -780,9 +788,9 @@ dialog.zoom::backdrop { background: color-mix(in srgb, var(--stage) 78%, transpa
     <!-- Results -->
     <section class="inner sec" id="results" aria-labelledby="rs-h">
       <div class="sec-head" data-par="0.04">
-        <p class="eyebrow">Results · held-out replay</p>
-        <h2 id="rs-h">The probe-gated freeze prevents 29 collapses and loses 108 corrections</h2>
-        <p class="lede">A leave-one-model-out probe-gated freeze, replayed on the 6,525-debate held-out pool, prevents 29 of 251 collapses and loses 108 of 804 corrections.</p>
+        <p class="eyebrow">Results · signed replay</p>
+        <h2 id="rs-h">Freezing every debate prevents 251 collapses but loses 804 corrections</h2>
+        <p class="lede">A freeze returns the panel’s initial majority. On 6,525 saved debates from four open models, the leave-one-model-out probe-gated freeze, tuned for net utility, never fires: no threshold that fires gains on the models it is tuned on.</p>
       </div>
 
       <div class="proto">
@@ -791,40 +799,60 @@ dialog.zoom::backdrop { background: color-mix(in srgb, var(--stage) 78%, transpa
             <div class="legend" aria-hidden="true">
               <span><i class="sw w"></i>collapse (correct → wrong)</span>
               <span><i class="sw c"></i>correction (wrong → correct)</span>
-              <span><i class="sw f"></i>frozen by the gate</span>
+              <span><i class="sw f"></i>frozen</span>
+            </div>
+            <div class="stage-ctl">
+            <div class="seg" role="group" aria-label="Choose policy">
+              <button type="button" id="pg-0" aria-pressed="true">Freeze every debate</button>
+              <button type="button" id="pg-1" aria-pressed="false">Probe gate</button>
             </div>
             <button type="button" class="icon-btn" id="gate-pause" aria-pressed="false" aria-label="Pause gate illustration">
               <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="2.6" height="10" rx="1" fill="currentColor"></rect><rect x="8.4" y="2" width="2.6" height="10" rx="1" fill="currentColor"></rect></svg>
               <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.2v9.6L11.5 7Z" fill="currentColor"></path></svg>
             </button>
+            </div>
           </div>
-          <canvas id="gate" role="img" aria-label="Illustration: a stream of collapse and correction debates passes a probe-gated freeze. The gate freezes some collapses, which drop into a prevented bin, and more corrections, which drop into a lost bin."></canvas>
-          <p class="stage-cap"><strong>Illustration.</strong> The stream mixes collapses and corrections 251 : 804, and the gate freezes 29 of 251 and 108 of 804, as in the held-out replay. Debates that neither collapse nor correct are not drawn.</p>
+          <canvas id="gate" role="img" aria-label="Illustration: a stream of collapse and correction debates reaches a freeze policy. Freezing every debate drops all collapses into a prevented bin and about three times as many corrections into a lost bin. The tuned probe gate never fires, so every debate passes and both bins stay empty."></canvas>
+          <p class="stage-cap"><strong>Illustration.</strong> The stream mixes collapses and corrections 251 : 804, as in the replay. Freezing every debate stops all of them; the probe-gated freeze stops none. Debates that neither collapse nor correct are not drawn. <span class="src">arXiv v2, Table 7</span></p>
         </div>
 
         <div class="card span-7" data-par="0.03">
-          <span class="step-k">Drawn to scale · one count axis</span>
+          <span class="step-k">Four freeze policies · drawn to scale <span class="src">arXiv v2, Table 35</span></span>
           <div class="bars" id="bars">
-            <div class="bar-row">
-              <div class="bar-lbl"><span class="k t-warm">Collapses prevented</span><span class="v">29 of 251 · 11.6%</span></div>
-              <div class="track" aria-hidden="true"><div class="pool w" style="--w: 31.219%"><div class="hit" style="--w: 11.554%"></div></div></div>
+            <div class="pol">
+              <div class="bar-lbl"><span class="k">Freeze every debate</span><span class="v"><span class="t-warm">251 prevented</span><span class="t-cool">804 lost</span><span>net −553</span></span></div>
+              <div class="track" aria-hidden="true"><div class="pool w" style="--w: 31.219%"><div class="hit" style="--w: 100.000%"></div></div></div>
+              <div class="track" aria-hidden="true"><div class="pool c" style="--w: 100%"><div class="hit" style="--w: 100.000%"></div></div></div>
             </div>
-            <div class="bar-row">
-              <div class="bar-lbl"><span class="k t-cool">Corrections lost</span><span class="v">108 of 804 · 13.4%</span></div>
-              <div class="track" aria-hidden="true"><div class="pool c" style="--w: 100%"><div class="hit" style="--w: 13.433%"></div></div></div>
+            <div class="pol">
+              <div class="bar-lbl"><span class="k">Raw flip-rate threshold</span><span class="v"><span class="t-warm">97 prevented</span><span class="t-cool">280 lost</span><span>net −183</span></span></div>
+              <div class="track" aria-hidden="true"><div class="pool w" style="--w: 31.219%"><div class="hit" style="--w: 38.645%"></div></div></div>
+              <div class="track" aria-hidden="true"><div class="pool c" style="--w: 100%"><div class="hit" style="--w: 34.826%"></div></div></div>
             </div>
-            <div class="scale-note"><span>Bar length = debates. Pale: all collapses or corrections in the pool. Solid: frozen by the gate.</span><span>0 to 804</span></div>
+            <div class="pol">
+              <div class="bar-lbl"><span class="k">Gate picked by nested validation</span><span class="v"><span class="t-warm">6 prevented</span><span class="t-cool">26 lost</span><span>net −20</span></span></div>
+              <div class="track" aria-hidden="true"><div class="pool w" style="--w: 31.219%"><div class="hit" style="--w: 2.390%"></div></div></div>
+              <div class="track" aria-hidden="true"><div class="pool c" style="--w: 100%"><div class="hit" style="--w: 3.234%"></div></div></div>
+            </div>
+            <div class="pol">
+              <div class="bar-lbl"><span class="k">Probe-gated freeze, never fires</span><span class="v"><span class="t-warm">0 prevented</span><span class="t-cool">0 lost</span><span>net 0</span></span></div>
+              <div class="track" aria-hidden="true"><div class="pool w" style="--w: 31.219%"></div></div>
+              <div class="track" aria-hidden="true"><div class="pool c" style="--w: 100%"></div></div>
+            </div>
+            <div class="scale-note"><span>Bar length = debates. Pale: all 251 collapses or 804 corrections. Solid: frozen by the policy.</span><span>0 to 804</span></div>
           </div>
         </div>
 
         <div class="card netcard span-5" data-par="0.045">
-          <span class="step-k">Net under equal weights</span>
-          <p class="net-big">&#8722;79<small>debates</small></p>
+          <span class="step-k">Freeze every debate · equal weights <span class="src">arXiv v2, Table 7</span></span>
+          <p class="net-big">&#8722;553<small>debates</small></p>
           <dl class="kv">
-            <div><dt>Net accuracy change</dt><dd>&#8722;1.21 points</dd></div>
-            <div><dt>Held-out pool</dt><dd>6,525 debates</dd></div>
-            <div><dt>Break-even collapse weight</dt><dd>108 / 29 = 3.72</dd></div>
+            <div><dt>Net accuracy change</dt><dd>&#8722;8.48 points</dd></div>
+            <div><dt>Debates replayed, open models</dt><dd>6,525</dd></div>
+            <div><dt>Break-even collapse weight</dt><dd>804 / 251 = 3.20</dd></div>
+            <div><dt>Probe-gated freeze</dt><dd>0.00 points</dd></div>
           </dl>
+          <p class="note">Even a gate tuned on the test model itself, which could not be deployed, gains at most 0.15 points. <span class="src">arXiv v2, Table 35</span></p>
         </div>
 
         <p class="takeaway span-12" data-par="0.02">Collapse prevention alone can recommend the wrong policy, so score interventions by both flows.</p>
@@ -832,7 +860,7 @@ dialog.zoom::backdrop { background: color-mix(in srgb, var(--stage) 78%, transpa
         <div class="card span-12" id="weigh" data-par="0.025">
           <span class="step-k">Signed utility · interactive</span>
           <h3>Weigh the two flows</h3>
-          <p class="sub">Set how much one prevented collapse counts against one lost correction. With correction weight 1 and collapse weight w, net = 29w − 108 debates, and the sign flips at w = 108 / 29 = 3.72.</p>
+          <p class="sub">Set how much one prevented collapse counts against one lost correction. With correction weight 1 and collapse weight w, net = 251w − 804 debates for freezing every debate, and the sign flips at w = 804 / 251 = 3.20.</p>
           <div class="wt" style="margin-top: 20px">
             <div class="ctrl">
               <label for="w-range"><span>Collapse weight w</span><output id="w-out" for="w-range">1.00</output></label>
@@ -841,14 +869,14 @@ dialog.zoom::backdrop { background: color-mix(in srgb, var(--stage) 78%, transpa
                 <button type="button" class="chip" data-w="0.5">0.5</button>
                 <button type="button" class="chip" data-w="1" aria-pressed="true">1 (equal)</button>
                 <button type="button" class="chip" data-w="2">2</button>
-                <button type="button" class="chip" data-w="3.7241379310">3.72</button>
+                <button type="button" class="chip" data-w="3.2031872510">3.20</button>
                 <button type="button" class="chip" data-w="4">4</button>
                 <button type="button" class="chip" data-w="8">8</button>
               </div>
               <div class="readout" id="w-read" role="status">
-                <span class="r1" id="w-r1">net = 29 × 1.00 − 108 = −79 debates</span>
-                <span class="r2" id="w-r2">−1.21 <small>points</small></span>
-                <span class="r3" id="w-r3">Weighted net on 6,525 held-out debates. Below break-even the freeze scores negative.</span>
+                <span class="r1" id="w-r1">net = 251 × 1.00 − 804 = −553 debates</span>
+                <span class="r2" id="w-r2">−8.48 <small>points</small></span>
+                <span class="r3" id="w-r3">Weighted net on 6,525 open-model debates. Below break-even the freeze scores negative.</span>
               </div>
               <svg class="beam-svg" viewBox="0 0 340 176" aria-hidden="true">
                 <line class="bm-base" x1="120" y1="122" x2="220" y2="122"></line>
@@ -858,23 +886,23 @@ dialog.zoom::backdrop { background: color-mix(in srgb, var(--stage) 78%, transpa
                   <line class="bm-str" x1="0" y1="0" x2="-34" y2="28"></line>
                   <line class="bm-str" x1="0" y1="0" x2="34" y2="28"></line>
                   <path class="bm-pan-w" d="M-42 28 H42 L32 42 H-32 Z"></path>
-                  <text class="bm-val w" id="pan-l-val" x="0" y="23" text-anchor="middle">29.0</text>
+                  <text class="bm-val w" id="pan-l-val" x="0" y="23" text-anchor="middle">251</text>
                   <text x="0" y="60" text-anchor="middle" font-size="11.5">prevented × w</text>
                 </g>
                 <g id="pan-r" transform="translate(288 72)">
                   <line class="bm-str" x1="0" y1="0" x2="-34" y2="28"></line>
                   <line class="bm-str" x1="0" y1="0" x2="34" y2="28"></line>
                   <path class="bm-pan-c" d="M-42 28 H42 L32 42 H-32 Z"></path>
-                  <text class="bm-val c" x="0" y="23" text-anchor="middle">108</text>
+                  <text class="bm-val c" x="0" y="23" text-anchor="middle">804</text>
                   <text x="0" y="60" text-anchor="middle" font-size="11.5">lost × 1</text>
                 </g>
               </svg>
             </div>
             <div>
               <div class="chart-wrap">
-                <svg class="chart-svg" id="chart" viewBox="0 0 460 262" role="img" aria-label="Net accuracy points against collapse weight w, from w = 0.5 (net −1.43) through w = 1 (−1.21), 2 (−0.77), 4 (+0.12) and 8 (+1.90). The line crosses zero at w = 3.72."></svg>
+                <svg class="chart-svg" id="chart" viewBox="0 0 460 262" role="img" aria-label="Net accuracy points against collapse weight w, from w = 0.5 (net −10.40) through w = 1 (−8.48), 2 (−4.63), 4 (+3.07) and 8 (+18.45). The line crosses zero at w = 3.20."></svg>
               </div>
-              <p class="scale-note" style="margin-top: 6px"><span>Net accuracy points = (29w − 108) / 6,525 × 100. Dots: w = 0.5, 1, 2, 4, 8.</span></p>
+              <p class="scale-note" style="margin-top: 6px"><span>Net accuracy points = (251w − 804) / 6,525 × 100. Dots: w = 0.5, 1, 2, 4, 8. <span class="src">arXiv v2, Table 36</span></span></p>
             </div>
           </div>
         </div>
@@ -882,25 +910,25 @@ dialog.zoom::backdrop { background: color-mix(in srgb, var(--stage) 78%, transpa
         <div class="card span-7" data-par="0.03">
           <span class="step-k">Pre-debate screen · family level</span>
           <h3>The screen is a triage signal</h3>
-          <p class="sub">Unadjusted family-level association with conditional-collapse risk, G = 7 families, Spearman ρ, on one scale from 0 to 1.</p>
+          <p class="sub">Unadjusted family-level association with conditional-collapse risk, G = 7 families, Spearman ρ, on one scale from 0 to 1. <span class="src">arXiv v2, Tables 4, 24</span></p>
           <div class="rho">
             <div class="rho-row">
               <div class="rho-lbl"><span>8-probe screen</span><b>ρ = 0.893 · exact two-sided p = 0.0123</b></div>
               <div class="rtrack" aria-hidden="true"><div class="rfill main" style="--w: 89.3%"></div></div>
             </div>
             <div class="rho-row">
-              <div class="rho-lbl"><span>Initial-majority accuracy (comparator)</span><b>ρ = 0.821</b></div>
+              <div class="rho-lbl"><span>1 − initial-majority accuracy (comparator)</span><b>ρ = 0.821</b></div>
               <div class="rtrack" aria-hidden="true"><div class="rfill" style="--w: 82.1%"></div></div>
             </div>
             <div class="rscale" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></div>
           </div>
-          <p class="note" style="margin-top: 14px; color: var(--ink-2); font-size: 0.95rem">Initial-majority accuracy is a close comparator (ρ = 0.821; family partial ρ = 0.767, p = 0.0877), so the screen is not treated as calibrated or capability-adjusted prediction. It ranks model families for trace logging.</p>
+          <p class="note" style="margin-top: 14px; color: var(--ink-2); font-size: 0.95rem">Initial-majority accuracy is a close comparator (ρ = −0.821; family partial ρ = 0.767, p = 0.0877), so the screen is not treated as calibrated or capability-adjusted prediction. It ranks model families for trace logging.</p>
         </div>
 
         <div class="card span-5" data-par="0.045">
           <span class="step-k">Round-level traces</span>
           <h3>Where collapses start</h3>
-          <p class="quote">Round-level traces localize many collapses to the first debate round, where early disagreement can precede both harmful cascades and useful recovery.</p>
+          <p class="quote">Round-level traces localize many collapses to the first debate round, where early disagreement can precede both collapses and corrections.</p>
         </div>
       </div>
     </section>
@@ -1456,12 +1484,12 @@ const LINKS = [
 
   /* ---------- Freeze gate stream ---------- */
   function rngFrom(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  const P_COL = 251 / 1055, C_COL = 29 / 251, C_COR = 108 / 804;
-  const G = { name: "gate illustration", c: $("#gate"), w: 0, h: 0, pauseBtn: $("#gate-pause") };
+  const P_COL = 251 / 1055;
+  const G = { name: "gate illustration", freeze: true, c: $("#gate"), w: 0, h: 0, pauseBtn: $("#gate-pause") };
   G.ctx = G.c.getContext("2d");
   G.reset = () => {
     G.rng = rngFrom(20260925);
-    G.parts = []; G.bins = [[], []]; G.spawnAcc = 0; G.aType = 0.4; G.aCol = 0.55; G.aCor = 0.35; G.t = 0; G.fade = -1;
+    G.parts = []; G.bins = [[], []]; G.spawnAcc = 0; G.aType = 0.4; G.t = 0; G.fade = -1;
   };
   G.resize = () => {
     const w = G.w, h = G.h;
@@ -1473,9 +1501,19 @@ const LINKS = [
     G.L.rows = clamp(Math.floor((G.L.binBase - G.L.bandBot - 34) / 11), 3, 5);
     G.L.cap = G.L.cols * G.L.rows;
     G.reset();
-    for (let i = 0; i < 26 * 30; i++) G.step(1 / 30);
+    // Start with the stream already running and the fuller bin about half full.
+    const warm = 6.5 + 0.5 * binFill();
+    for (let i = 0; i < warm * 30; i++) G.step(1 / 30);
   };
   G.still = () => {};
+  const pgBtns = [$("#pg-0"), $("#pg-1")];
+  pgBtns.forEach((b, i) => b.addEventListener("click", () => {
+    G.freeze = i === 0;
+    pgBtns.forEach((x, k) => x.setAttribute("aria-pressed", String(k === i)));
+    G.resize(); G.draw(tokens()); kick();
+  }));
+  function spawnRate() { return clamp(G.w / 1100 * 6, 3, 7); }
+  function binFill() { return G.L.cap / (spawnRate() * (1 - P_COL)); }
   function slot(bin, idx) {
     const L = G.L;
     const cx = L.gx + (bin === 0 ? -1 : 1) * L.binGap;
@@ -1485,17 +1523,14 @@ const LINKS = [
   G.step = dt => {
     const L = G.L; if (!L) return;
     G.t += dt;
-    const rate = clamp(G.w / 1100 * 6, 3, 7);
+    const rate = spawnRate();
     G.spawnAcc += dt * rate;
     while (G.spawnAcc >= 1) {
       G.spawnAcc -= 1;
       G.aType += P_COL + (G.rng() - 0.5) * 0.18;
       const col = G.aType >= 1; if (col) G.aType -= 1;
-      let caught;
-      if (col) { G.aCol += C_COL + (G.rng() - 0.5) * 0.08; caught = G.aCol >= 1; if (caught) G.aCol -= 1; }
-      else { G.aCor += C_COR + (G.rng() - 0.5) * 0.08; caught = G.aCor >= 1; if (caught) G.aCor -= 1; }
       const band = L.bandBot - L.bandTop;
-      G.parts.push({ x: -12, y: L.bandTop + 8 + G.rng() * (band - 16), vx: G.w / 9.5 * (0.88 + 0.24 * G.rng()), col, caught, st: 0, ph: G.rng() * 6.28, k: 0 });
+      G.parts.push({ x: -12, y: L.bandTop + 8 + G.rng() * (band - 16), vx: G.w / 9.5 * (0.88 + 0.24 * G.rng()), col, caught: G.freeze, st: 0, ph: G.rng() * 6.28, k: 0 });
     }
     for (const p of G.parts) {
       if (p.st === 0) {
@@ -1552,7 +1587,10 @@ const LINKS = [
     ctx.beginPath(); ctx.moveTo(L.gx - 6, gTop); ctx.lineTo(L.gx - 6, gBot); ctx.moveTo(L.gx + 6, gTop); ctx.lineTo(L.gx + 6, gBot); ctx.stroke();
     ctx.fillStyle = T.ink2; ctx.fillRect(L.gx - 10, gTop - 2, 20, 3); ctx.fillRect(L.gx - 10, gBot - 1, 20, 3);
     ctx.fillStyle = T.ink; ctx.textAlign = "center"; ctx.textBaseline = "bottom"; ctx.font = "500 11px " + T.fm;
-    ctx.fillText("probe-gated freeze", L.gx, gTop - 8);
+    ctx.fillText(G.freeze ? "freeze every debate" : "probe gate: never fires", L.gx, gTop - 8);
+    ctx.fillStyle = T.muted; ctx.font = "500 10.5px " + T.fm; ctx.textBaseline = "middle";
+    if (G.freeze) ctx.fillText("no debate passes", (L.gx + w) / 2, (L.bandTop + L.bandBot) / 2);
+    else [-1, 1].forEach(k => ctx.fillText("none", L.gx + k * L.binGap, L.binBase - 14));
 
     const fadeA = G.fade >= 0 ? 1 - G.fade / 0.9 : 1;
     // particles
@@ -1680,14 +1718,14 @@ const LINKS = [
   /* ---------- Signed-utility weight ---------- */
   const wRange = $("#w-range"), wOut = $("#w-out"), r1 = $("#w-r1"), r2 = $("#w-r2"), r3 = $("#w-r3");
   const chips = $$(".chip");
-  const POOL = 6525, BE = 108 / 29;
-  const netPts = w => (29 * w - 108) / POOL * 100;
+  const POOL = 6525, BE = 804 / 251;
+  const netPts = w => (251 * w - 804) / POOL * 100;
   const signed = (v, d) => { const s = Math.abs(v).toFixed(d); if (Number(s) === 0) return (0).toFixed(d); return (v < 0 ? MINUS : "+") + s; };
   const svgNS = "http://www.w3.org/2000/svg";
   const chart = $("#chart");
   const CW = 460, CH = 262, M = { l: 46, r: 14, t: 16, b: 44 };
   const cx = w => M.l + (w / 8) * (CW - M.l - M.r);
-  const cy = v => M.t + (2 - v) / 4 * (CH - M.t - M.b);
+  const cy = v => M.t + (20 - v) / 32 * (CH - M.t - M.b);
   function el(tag, attrs, parent, text) {
     const e = document.createElementNS(svgNS, tag);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -1695,7 +1733,7 @@ const LINKS = [
     (parent || chart).appendChild(e);
     return e;
   }
-  [-2, -1, 0, 1, 2].forEach(v => {
+  [-10, 0, 10, 20].forEach(v => {
     el("line", { x1: M.l, x2: CW - M.r, y1: cy(v), y2: cy(v), class: v === 0 ? "ch-zero" : "ch-grid" });
     el("text", { x: M.l - 8, y: cy(v) + 4, "text-anchor": "end", class: "axl" }, null, v === 0 ? "0" : (v > 0 ? "+" : MINUS) + Math.abs(v));
   });
@@ -1706,7 +1744,7 @@ const LINKS = [
   el("text", { x: (M.l + CW - M.r) / 2, y: CH - 6, "text-anchor": "middle", class: "axl" }, null, "collapse weight w (correction weight 1)");
   el("text", { x: M.l, y: M.t - 4, "text-anchor": "start", class: "axl" }, null, "net accuracy points");
   el("line", { x1: cx(BE), x2: cx(BE), y1: M.t + 6, y2: CH - M.b, class: "ch-be" });
-  el("text", { x: cx(BE) + 6, y: cy(1.55), "text-anchor": "start", class: "bel" }, null, "break-even 3.72");
+  el("text", { x: cx(BE) + 6, y: cy(16.4), "text-anchor": "start", class: "bel" }, null, "break-even 3.20");
   el("line", { x1: cx(0.5), y1: cy(netPts(0.5)), x2: cx(BE), y2: cy(0), class: "ch-line-w" });
   el("line", { x1: cx(BE), y1: cy(0), x2: cx(8), y2: cy(netPts(8)), class: "ch-line-c" });
   [0.5, 1, 2, 4, 8].forEach(v => el("circle", { cx: cx(v), cy: cy(netPts(v)), r: 3.6, class: "ch-pt" }));
@@ -1733,21 +1771,21 @@ const LINKS = [
   }
   function setW(w, fromChip) {
     w = clamp(w, 0.5, 8);
-    const net = 29 * w - 108, pts = netPts(w);
+    const net = 251 * w - 804, pts = netPts(w);
     wOut.textContent = w.toFixed(2);
     const netTxt = Math.abs(net) < 0.05 ? "0" : (net < 0 ? MINUS : "+") + (Math.abs(net - Math.round(net)) < 0.05 ? Math.round(Math.abs(net)).toString() : Math.abs(net).toFixed(1));
-    r1.textContent = "net = 29 × " + w.toFixed(2) + " − 108 = " + netTxt + " debates";
+    r1.textContent = "net = 251 × " + w.toFixed(2) + " − 804 = " + netTxt + " debates";
     r2.innerHTML = "";
     r2.appendChild(document.createTextNode(signed(pts, 2) + " "));
     const sm = document.createElement("small"); sm.textContent = "points"; r2.appendChild(sm);
     const zero = Number(Math.abs(pts).toFixed(2)) === 0;
     r2.style.color = zero ? "var(--ink)" : (pts < 0 ? "var(--warm)" : "var(--cool)");
-    r3.textContent = "Weighted net on 6,525 held-out debates. " + (zero ? "At break-even the two flows cancel." : pts < 0 ? "Below break-even the freeze scores negative." : "Above break-even the freeze scores positive.");
-    panLVal.textContent = (29 * w).toFixed(1);
+    r3.textContent = "Weighted net on 6,525 open-model debates. " + (zero ? "At break-even the two flows cancel." : pts < 0 ? "Below break-even the freeze scores negative." : "Above break-even the freeze scores positive.");
+    panLVal.textContent = Number.isInteger(251 * w) ? String(251 * w) : (251 * w).toFixed(1);
     guide.setAttribute("x1", cx(w)); guide.setAttribute("x2", cx(w)); guide.setAttribute("y1", M.t + 6); guide.setAttribute("y2", CH - M.b);
     cur.setAttribute("cx", cx(w)); cur.setAttribute("cy", cy(pts));
     chips.forEach(c => c.setAttribute("aria-pressed", String(Math.abs(parseFloat(c.getAttribute("data-w")) - w) < 0.006)));
-    angT = clamp(14 * (108 - 29 * w) / Math.max(108, 29 * w), -14, 14);
+    angT = clamp(14 * (804 - 251 * w) / Math.max(804, 251 * w), -14, 14);
     if (RM.matches) { ang = angT; placeBeam(ang); } else if (!angRaf) angRaf = requestAnimationFrame(beamLoop);
   }
   wRange.addEventListener("input", () => setW(parseFloat(wRange.value)));
