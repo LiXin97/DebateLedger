@@ -39,11 +39,12 @@ Nanyang Technological University · \*Equal contribution
   correct majority first breaks.
 - **Score interventions on the same debates.** An intervention is scored on the same saved debates by the collapses it
   prevents and the corrections it loses.
-- **Result.** On 6,925 MMLU-Pro debates the ledger records 253 collapses. A leave-one-model-out probe-gated freeze
-  prevents 29 of 251 collapses but loses 108 of 804 corrections on 6,525 held-out debates, a net of −1.21 accuracy
-  points under equal weights.
+- **Result.** On 6,925 MMLU-Pro debates the ledger records 253 collapses (Table 6 of arXiv v2). On the 6,525 of them
+  that come from open models, freezing every debate prevents 251 collapses but loses 804 corrections, a net of −8.48
+  accuracy points under equal weights, and a leave-one-model-out probe-gated freeze tuned for net utility never fires
+  (Tables 7 and 35).
 - **A pre-debate screen.** A pre-debate 8-probe screen ranks model families for trace logging (G = 7, Spearman ρ =
-  0.893); initial-majority accuracy is a close comparator (ρ = 0.821), so the screen is a triage signal, not a
+  0.893); initial-majority accuracy is a close comparator (ρ = −0.821), so the screen is a triage signal, not a
   calibrated predictor.
 
 ## Quick start
