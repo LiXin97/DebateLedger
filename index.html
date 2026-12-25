@@ -733,7 +733,7 @@ dialog.zoom::backdrop { background: color-mix(in srgb, var(--stage) 78%, transpa
             <span class="op">=</span>
             <span>final acc − initial acc</span>
           </div>
-          <p class="note">Under equal weights, corrections minus collapses, divided by the number of debates, equals final minus initial majority accuracy. The ledger splits that change into its two flows.</p>
+          <p class="note">Under equal weights, corrections minus collapses, divided by the number of debates, equals final minus initial majority accuracy. The ledger splits that change into its two flows. The identity holds when every initial and final majority is defined.</p>
         </div>
 
         <div class="card span-6" data-par="0.035">
@@ -951,7 +951,7 @@ dialog.zoom::backdrop { background: color-mix(in srgb, var(--stage) 78%, transpa
         <article class="card tier">
           <div class="tier-top"><h3>Open data</h3><span class="access open">open</span></div>
           <span class="repo">Hugging Face · XINLI1997/DebateLedger</span>
-          <p>Every probe and debate trace with the model-generated text removed. Parsed answers, correctness labels, round structure, token counts and costs are kept: enough to rebuild the paper's tables without API calls.</p>
+          <p>Probe and debate traces with the model-generated text removed; three trace files are not public. Parsed answers, correctness labels, round structure, token counts and costs are kept: enough to rebuild the paper's tables without API calls, except the strict-parser audit, which needs the gated data. The Sonnet 4.5, Haiku 4.5, GPT-4o-mini and Qwen3-32B rows rebuild only from aggregate counts.</p>
           <div class="lic"><span>CC BY 4.0</span></div>
           <div data-link="Data"></div>
         </article>
